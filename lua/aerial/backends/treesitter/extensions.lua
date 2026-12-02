@@ -131,6 +131,7 @@ M.markdown = {
         item.selection_range.col = item.selection_range.col + prefix:len()
       end
     end
+    item.name = item.name:gsub("%s+$", "")
     return true
   end,
   postprocess_symbols = function(bufnr, items)
