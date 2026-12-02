@@ -1,6 +1,10 @@
 #!/bin/bash
 set -e
 
+# Git exports these to hooks (GIT_DIR in a submodule). Unset them so that the git commands below
+# operate on the cloned test dependencies, not on this repo.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+
 NVIM_TREESITTER_BRANCH='main'
 
 for arg in "$@"; do
