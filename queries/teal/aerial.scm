@@ -1,5 +1,6 @@
+; name is an identifier, or function_name/table_function_name (renamed upstream)
 (function_statement
-  name: (identifier) @name
+  name: (_) @name
   (#set! "kind" "Function")) @symbol
 
 (var_declaration
@@ -19,7 +20,3 @@
   (expressions
     (anon_function) @symbol)
   (#set! "kind" "Function")) @start
-
-(function_statement
-  name: (function_name) @name
-  (#set! "kind" "Function")) @symbol
