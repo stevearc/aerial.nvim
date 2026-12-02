@@ -1,5 +1,29 @@
 # Changelog
 
+## [4.1.0](https://github.com/stevearc/aerial.nvim/compare/v4.0.0...v4.1.0) (2026-12-02)
+
+
+### Features
+
+* add basic cmake treesitter support ([#530](https://github.com/stevearc/aerial.nvim/issues/530)) ([e4cd7cd](https://github.com/stevearc/aerial.nvim/commit/e4cd7cd32219b7ff53b5f6fad1a43aa042259d78))
+* add glsl support ([#533](https://github.com/stevearc/aerial.nvim/issues/533)) ([fc8652d](https://github.com/stevearc/aerial.nvim/commit/fc8652d12ce8556d3816800c752ec0a9afa7fb7f))
+* add kdl treesitter support ([#531](https://github.com/stevearc/aerial.nvim/issues/531)) ([da91836](https://github.com/stevearc/aerial.nvim/commit/da9183661eaf1d31759821ff13b28629c857500e))
+* Add puppet lang support ([#521](https://github.com/stevearc/aerial.nvim/issues/521)) ([b77c47c](https://github.com/stevearc/aerial.nvim/commit/b77c47c34e11ef9102a3f6dbd12f6b835b7c3af1))
+* add systemverilog and vhdl ([#523](https://github.com/stevearc/aerial.nvim/issues/523)) ([5f18f54](https://github.com/stevearc/aerial.nvim/commit/5f18f54a078f03bdda88c30339233faabd74f6d4))
+* add typst heading support ([#518](https://github.com/stevearc/aerial.nvim/issues/518)) ([17b4990](https://github.com/stevearc/aerial.nvim/commit/17b49900083fc0877e130b0f496e911fdbf24c32))
+* **cpp:** add support for namespace symbols ([#525](https://github.com/stevearc/aerial.nvim/issues/525)) ([28fe6e8](https://github.com/stevearc/aerial.nvim/commit/28fe6e822ae344544c379d60fcb13c9519a1f08a))
+* **snacks:** support split and vsplit in picker ([#532](https://github.com/stevearc/aerial.nvim/issues/532)) ([83a6889](https://github.com/stevearc/aerial.nvim/commit/83a6889f25358e812802c952e410452c7a81af99))
+
+
+### Bug Fixes
+
+* don't crash when an aerial query file fails to parse ([#519](https://github.com/stevearc/aerial.nvim/issues/519)) ([18ffb63](https://github.com/stevearc/aerial.nvim/commit/18ffb631b2cd809e61663a4a2029eed1b5c1b342))
+* **lsp:** handle non-string symbol.name from non-conforming servers ([#524](https://github.com/stevearc/aerial.nvim/issues/524)) ([535ebf0](https://github.com/stevearc/aerial.nvim/commit/535ebf0d985b395fa64e704fecb7e1ba82929116)), closes [#500](https://github.com/stevearc/aerial.nvim/issues/500)
+* **markdown:** exclude headings inside block quotes from the outline ([#527](https://github.com/stevearc/aerial.nvim/issues/527)) ([5d0a13f](https://github.com/stevearc/aerial.nvim/commit/5d0a13f85238b458e7bb71f450cdeff4f5e80933)), closes [#526](https://github.com/stevearc/aerial.nvim/issues/526)
+* **teal:** treesitter grammar changed upstream ([8bf8a1b](https://github.com/stevearc/aerial.nvim/commit/8bf8a1b6fb74e34d5af0ab09edf7771b340ef028))
+* trailing whitespace in markdown headers ([ead1ca2](https://github.com/stevearc/aerial.nvim/commit/ead1ca2339b567fed0acb14928623734b9a8e890))
+* treat ts and tsx type_aliases as Interfaces ([#516](https://github.com/stevearc/aerial.nvim/issues/516)) ([edd0522](https://github.com/stevearc/aerial.nvim/commit/edd0522ba9910b93c6c59b8b22f8bd8db0f0f113))
+
 ## [4.0.0](https://github.com/stevearc/aerial.nvim/compare/v3.1.0...v4.0.0) (2026-05-24)
 
 
