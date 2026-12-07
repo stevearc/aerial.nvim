@@ -10,6 +10,27 @@ local M = {}
 local function _get_current_lnum(winid)
   ---@type nil|integer
   local bufnr = vim.api.nvim_get_current_buf()
+  if util.is_aerial_buffer(bufnr) then
+    local source_bufnr = util.get_source_buffer(bufnr)
+    if source_bufnr and data.has_symbols(source_bufnr) then
+      local bufdata = data.get_or_create(source_bufnr)
+      local count = bufdata:count({ skip_hidden = true })
+      if count > 0 then
+        local lnum = math.min(vim.api.nvim_win_get_cursor(0)[1], count)
+        local item = bufdata:item(lnum)
+        if item then
+          return {
+            lnum = lnum,
+            closest_symbol = item,
+            exact_symbol = item,
+            relative = "exact",
+          }
+        end
+      end
+    end
+    return nil
+  end
+
   if bufnr and data.has_symbols(bufnr) then
     local bufdata = data.get_or_create(bufnr)
     local cached_lnum = bufdata.positions[winid]
@@ -18,9 +39,6 @@ local function _get_current_lnum(winid)
     end
   end
 
-  if util.is_aerial_buffer(bufnr) then
-    bufnr = util.get_source_buffer()
-  end
   if bufnr and data.has_symbols(bufnr) then
     return window.get_position_in_win(bufnr, winid)
   else
