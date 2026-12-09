@@ -41,7 +41,7 @@ local function resize_all_wins(aer_bufnr, preferred_width, preferred_height)
       -- padding out whitespace. The gutter needs to adjust the total window
       -- size, but it doesn't take space away from the content.
       if not vim.w[winid].aerial_set_width or config.layout.resize_to_content then
-        vim.api.nvim_win_set_width(winid, width)
+        util.win_set_width(winid, width)
         vim.w[winid].aerial_set_width = true
       end
       vim.b[aer_bufnr].aerial_width = width
@@ -49,7 +49,7 @@ local function resize_all_wins(aer_bufnr, preferred_width, preferred_height)
       -- Reposition floating windows
       if util.is_floating_win(winid) then
         local height = layout.calculate_height(relative, preferred_height, config.float, parent_win)
-        vim.api.nvim_win_set_height(winid, height)
+        util.win_set_height(winid, height)
         if relative ~= "cursor" then
           local row = layout.calculate_row(relative, height, parent_win)
           local col = layout.calculate_col(relative, width, parent_win)

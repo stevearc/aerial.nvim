@@ -2,6 +2,29 @@ local config = require("aerial.config")
 
 local M = {}
 
+---@param winid integer
+---@param width integer
+M.win_set_width = function(winid, width)
+  if vim.fn.has("nvim-0.13") == 1 then
+    -- nvim_win_resize rejects negative values, while nvim_win_set_width clamps them
+    vim.api.nvim_win_resize(winid, math.max(0, width), -1, {})
+  else
+    ---@diagnostic disable-next-line: deprecated
+    vim.api.nvim_win_set_width(winid, width)
+  end
+end
+
+---@param winid integer
+---@param height integer
+M.win_set_height = function(winid, height)
+  if vim.fn.has("nvim-0.13") == 1 then
+    vim.api.nvim_win_resize(winid, -1, math.max(0, height), {})
+  else
+    ---@diagnostic disable-next-line: deprecated
+    vim.api.nvim_win_set_height(winid, height)
+  end
+end
+
 ---@param str string
 ---@param length integer
 ---@param padchar nil|string

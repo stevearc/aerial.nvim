@@ -109,7 +109,7 @@ local function setup_aerial_win(src_winid, aer_winid, aer_bufnr)
   vim.bo[aer_bufnr].filetype = "aerial"
   local width = vim.b[aer_bufnr].aerial_width
   if width and (not vim.w[aer_winid].aerial_set_width or config.layout.resize_to_content) then
-    vim.api.nvim_win_set_width(aer_winid, width)
+    util.win_set_width(aer_winid, width)
     vim.w[aer_winid].aerial_set_width = true
   end
   if config.layout.preserve_equality then
