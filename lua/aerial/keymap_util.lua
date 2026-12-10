@@ -14,6 +14,9 @@ local function resolve(action_module, rhs)
 end
 
 M.set_keymaps = function(mode, action_module, keymaps, bufnr, ...)
+  if not keymaps then
+    return
+  end
   local args = vim.F.pack_len(...)
   for k, v in pairs(keymaps) do
     local rhs, opts = resolve(action_module, v)
@@ -30,6 +33,9 @@ M.set_keymaps = function(mode, action_module, keymaps, bufnr, ...)
 end
 
 M.show_help = function(action_module, keymaps)
+  if not keymaps then
+    return
+  end
   local rhs_to_lhs = {}
   local lhs_to_all_lhs = {}
   for k, rhs in pairs(keymaps) do
@@ -73,6 +79,10 @@ M.show_help = function(action_module, keymaps)
       table.insert(highlights, { "Special", #lines, start, start + keywidth })
       start = start + keywidth + 1
     end
+  end
+
+  if #lines == 0 then
+    return
   end
 
   local bufnr = vim.api.nvim_create_buf(false, true)
