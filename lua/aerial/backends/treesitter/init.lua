@@ -212,7 +212,8 @@ M.fetch_symbols = function(bufnr)
     return
   end
   local lang = parser:lang()
-  local syntax_trees = parser:parse(nil, function(err, syntax_trees)
+  -- The callback also runs when the parser returns a cached tree immediately.
+  parser:parse(nil, function(err, syntax_trees)
     if err then
       vim.api.nvim_echo(
         { { string.format("Error parsing buffer: %s", err) } },
@@ -226,9 +227,6 @@ M.fetch_symbols = function(bufnr)
       set_symbols_from_treesitter(bufnr, lang, query, syntax_trees[1])
     end
   end)
-  if syntax_trees then
-    set_symbols_from_treesitter(bufnr, lang, query, syntax_trees[1])
-  end
 end
 
 ---@param bufnr integer
