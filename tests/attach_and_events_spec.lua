@@ -264,3 +264,31 @@ a.describe("config attach_mode = 'global'", function()
     assert.is_nil(aerial_win)
   end)
 end)
+
+a.describe("reloading a buffer", function()
+  after_each(function()
+    test_util.reset_editor()
+  end)
+
+  a.it("refreshes the symbols and calls on_attach again", function()
+    local num_attached = 0
+    aerial.setup({
+      lazy_load = false,
+      on_attach = function()
+        num_attached = num_attached + 1
+      end,
+    })
+    local path = vim.fn.tempname() .. ".md"
+    vim.fn.writefile({ "# one" }, path)
+    vim.cmd.edit({ args = { path } })
+    sleep(50)
+    assert.equals(1, aerial.num_symbols())
+    assert.equals(1, num_attached)
+    vim.fn.writefile({ "# zero", "# one" }, path)
+    vim.cmd.edit()
+    sleep(50)
+    assert.equals(2, aerial.num_symbols())
+    assert.equals(2, num_attached)
+    vim.fn.delete(path)
+  end)
+end)

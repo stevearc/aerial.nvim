@@ -234,6 +234,24 @@ M.get_attached_backend = function(bufnr)
   return ok and val or nil
 end
 
+---Fetch the symbols again after the buffer was reloaded (e.g. with :edit)
+---@param bufnr integer
+M.on_reload = function(bufnr)
+  if not vim.api.nvim_buf_is_loaded(bufnr) then
+    return
+  end
+  local name = M.get_attached_backend(bufnr)
+  local backend = name and M.get_backend_by_name(name)
+  if not backend then
+    return
+  end
+  backend.fetch_symbols(bufnr)
+  -- Reloading runs the filetype plugins again, which can override the mappings from on_attach
+  if config.on_attach then
+    config.on_attach(bufnr)
+  end
+end
+
 ---@param bufnr? integer
 ---@param refresh? boolean
 ---@return boolean True if symbols were fetched

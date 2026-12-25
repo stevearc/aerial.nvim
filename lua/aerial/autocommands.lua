@@ -124,6 +124,7 @@ M.on_enter_buffer = util.throttle(function()
 end, { delay = 10, reset_timer_on_call = true })
 
 M.attach_autocommands = function(bufnr)
+  local backends = require("aerial.backends")
   local data = require("aerial.data")
   local window = require("aerial.window")
   if not bufnr or bufnr == 0 then
@@ -140,6 +141,18 @@ M.attach_autocommands = function(bufnr)
     group = group,
     callback = function()
       window.update_position(0, 0)
+    end,
+  })
+  vim.api.nvim_create_autocmd("BufReadPost", {
+    desc = "Aerial refresh symbols when the buffer is reloaded",
+    buffer = bufnr,
+    group = group,
+    callback = function()
+      -- If the buffer was deleted there is no attached backend, and we will attach again on BufEnter
+      if backends.get_attached_backend(bufnr) then
+        -- Wait for filetype plugins and LSP clients to finish processing the reload
+        vim.schedule_wrap(backends.on_reload)(bufnr)
+      end
     end,
   })
   vim.api.nvim_create_autocmd("BufWipeout", {
