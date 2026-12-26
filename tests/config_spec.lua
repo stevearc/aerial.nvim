@@ -138,4 +138,21 @@ describe("config", function()
     vim.api.nvim_buf_set_option(0, "filetype", "foo")
     assert.equals("a", config.get_icon(0, "Function", false))
   end)
+
+  it("handles keymaps = false without error", function()
+    local keymap_util = require("aerial.keymap_util")
+    config.setup({
+      keymaps = false,
+      nav = { keymaps = false },
+    })
+    local buf = vim.api.nvim_create_buf(false, true)
+    assert.has_no.errors(function()
+      keymap_util.set_keymaps("", "aerial.actions", config.keymaps, buf)
+      keymap_util.set_keymaps("", "aerial.nav_actions", config.nav.keymaps, buf)
+      keymap_util.show_help("aerial.actions", config.keymaps)
+      keymap_util.show_help("aerial.actions", {})
+    end)
+    assert.same({}, vim.api.nvim_buf_get_keymap(buf, "n"))
+    vim.api.nvim_buf_delete(buf, { force = true })
+  end)
 end)
