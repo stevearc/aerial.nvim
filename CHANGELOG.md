@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.2.0](https://github.com/stevearc/aerial.nvim/compare/v4.1.0...v4.2.0) (2026-12-26)
+
+
+### Features
+
+* **go:** show package variables, constants and named struct fields ([#539](https://github.com/stevearc/aerial.nvim/issues/539)) ([ad1c9aa](https://github.com/stevearc/aerial.nvim/commit/ad1c9aa2e1750c431cbec30fcf9978508d5b84b8))
+
+
+### Bug Fixes
+
+* **keymaps:** handle keymaps = false in set_keymaps and show_help ([#538](https://github.com/stevearc/aerial.nvim/issues/538)) ([ca2041d](https://github.com/stevearc/aerial.nvim/commit/ca2041d96baf18b5e7374a7ec4c1c292834aaade))
+* **perf:** process Tree-sitter symbols once per parse ([#541](https://github.com/stevearc/aerial.nvim/issues/541)) ([1cb9c06](https://github.com/stevearc/aerial.nvim/commit/1cb9c06baff5ec38688946d494f7bd5b6bd8a078))
+
 ## [4.1.0](https://github.com/stevearc/aerial.nvim/compare/v4.0.0...v4.1.0) (2026-12-02)
 
 
