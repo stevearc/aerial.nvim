@@ -27,6 +27,16 @@ M.set_keymaps = function(mode, action_module, keymaps, bufnr, ...)
           _rhs(vim.F.unpack_len(args))
         end
       end
+      if k:lower() == "<leftmouse>" and type(v) == "string" and vim.startswith(v, "actions.") then
+        local action = rhs
+        rhs = function()
+          -- The mapping replaces the click that would normally move the cursor.
+          vim.cmd.normal({ args = { vim.keycode("<LeftMouse>") }, bang = true })
+          if vim.api.nvim_get_current_buf() == bufnr then
+            action()
+          end
+        end
+      end
       vim.keymap.set(mode, k, rhs, vim.tbl_extend("keep", { buffer = bufnr, nowait = true }, opts))
     end
   end
