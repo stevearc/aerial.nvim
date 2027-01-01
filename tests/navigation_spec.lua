@@ -163,5 +163,72 @@ a.describe("navigation", function()
       aerial.next_up()
       assert.are.same({ 7, 2 }, vim.api.nvim_win_get_cursor(0))
     end)
+
+    a.it("prev_up in aerial window moves relative to aerial cursor", function()
+      create_md_buf(markdown_nested_content)
+      vim.api.nvim_win_set_cursor(0, { 3, 2 })
+      local winid = vim.api.nvim_get_current_win()
+      aerial.toggle()
+      a.util.sleep(10)
+      assert.equals("aerial", vim.bo.filetype)
+
+      -- Scroll on One.A (line 2 in aerial)
+      vim.api.nvim_win_set_cursor(0, { 2, 0 })
+      aerial.select({ jump = false })
+
+      -- Move aerial cursor to Two.A (line 5 in aerial) without scrolling
+      vim.api.nvim_win_set_cursor(0, { 5, 0 })
+      aerial.prev_up()
+
+      -- Should jump to Two (line 4 in aerial, line 7 in source), not One
+      assert.are.same({ 4, 0 }, vim.api.nvim_win_get_cursor(0))
+      assert.are.same({ 7, 2 }, vim.api.nvim_win_get_cursor(winid))
+    end)
+
+    a.it("next_up in aerial window moves relative to aerial cursor", function()
+      create_md_buf(markdown_nested_content)
+      vim.api.nvim_win_set_cursor(0, { 9, 2 })
+      local winid = vim.api.nvim_get_current_win()
+      aerial.toggle()
+      a.util.sleep(10)
+      assert.equals("aerial", vim.bo.filetype)
+
+      -- Scroll on Two.A (line 5 in aerial)
+      vim.api.nvim_win_set_cursor(0, { 5, 0 })
+      aerial.select({ jump = false })
+
+      -- Move aerial cursor to One.A (line 2 in aerial) without scrolling
+      vim.api.nvim_win_set_cursor(0, { 2, 0 })
+      aerial.next_up()
+
+      -- Should jump to Two (line 4 in aerial, line 7 in source), not wrap to One
+      assert.are.same({ 4, 0 }, vim.api.nvim_win_get_cursor(0))
+      assert.are.same({ 7, 2 }, vim.api.nvim_win_get_cursor(winid))
+    end)
+
+    a.it("next and prev in aerial window move relative to aerial cursor", function()
+      create_md_buf(markdown_nested_content)
+      vim.api.nvim_win_set_cursor(0, { 1, 2 })
+      local winid = vim.api.nvim_get_current_win()
+      aerial.toggle()
+      a.util.sleep(10)
+      assert.equals("aerial", vim.bo.filetype)
+
+      -- Move aerial cursor to Two (line 4) while source cursor stays on One (line 1)
+      vim.api.nvim_win_set_cursor(0, { 4, 0 })
+      aerial.next()
+
+      -- Should advance to Two.A (line 5 in aerial, line 9 in source)
+      assert.are.same({ 5, 0 }, vim.api.nvim_win_get_cursor(0))
+      assert.are.same({ 9, 3 }, vim.api.nvim_win_get_cursor(winid))
+
+      -- Move aerial cursor to One.B (line 3) without scrolling
+      vim.api.nvim_win_set_cursor(0, { 3, 0 })
+      aerial.prev()
+
+      -- Should move back to One.A (line 2 in aerial, line 3 in source)
+      assert.are.same({ 2, 0 }, vim.api.nvim_win_get_cursor(0))
+      assert.are.same({ 3, 3 }, vim.api.nvim_win_get_cursor(winid))
+    end)
   end)
 end)
